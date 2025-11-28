@@ -1,0 +1,80 @@
+.pagination {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 12px 0;
+	flex-wrap: wrap;
+}
+
+/* Color palette for pagination */
+:root {
+	--primary: #6366f1; /* indigo-ish */
+	--primary-dark: #4f46e5;
+	--muted: #f3f4f6;
+	--text: #0f172a;
+}
+
+.pagination button {
+	padding: 8px 12px;
+	border-radius: 8px;
+	border: none;
+	background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+	color: white;
+	box-shadow: 0 4px 12px rgba(79, 70, 229, 0.12);
+	cursor: pointer;
+	transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms linear;
+}
+
+.pagination button:hover:not([disabled]) {
+	transform: translateY(-2px);
+	box-shadow: 0 6px 18px rgba(79, 70, 229, 0.18);
+}
+
+.pagination button[disabled] {
+	opacity: 0.45;
+	cursor: not-allowed;
+	transform: none;
+	box-shadow: none;
+	filter: grayscale(20%);
+}
+
+.page-info {
+	font-weight: 600;
+	color: var(--text);
+}
+
+.pagination .pagination-numbers { display:flex; gap:6px; }
+.pagination .page-btn {
+	padding: 8px 10px;
+	background: var(--muted);
+	border: 1px solid #e5e7eb;
+	color: var(--text);
+	border-radius: 8px;
+	min-width: 36px;
+	text-align: center;
+}
+.pagination .page-btn:hover { transform: translateY(-2px); }
+.pagination .page-btn.active {
+	background: var(--primary);
+	color: white;
+	border-color: var(--primary-dark);
+	box-shadow: 0 6px 18px rgba(79, 70, 229, 0.18);
+}
+
+.pagination .pagination-group { display:flex; gap:8px; }
+.jump-to-page { margin-left: 12px; display: flex; gap:6px; align-items: center; }
+.jump-to-page input { width: 56px; padding: 8px; border-radius: 8px; border: 1px solid #e6e7eb; }
+
+/* Make the first/last/prev/next buttons more distinct when grouped */
+.pagination .pagination-group button {
+	background: linear-gradient(180deg, #06b6d4, #0891b2);
+}
+.pagination .pagination-group button:hover:not([disabled]) {
+	transform: translateY(-2px) scale(1.02);
+}
+
+/* Focus styles for accessibility */
+.pagination button:focus-visible {
+	outline: 3px solid rgba(99,102,241,0.18);
+	outline-offset: 4px;
+}

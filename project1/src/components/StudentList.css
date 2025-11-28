@@ -1,0 +1,42 @@
+.student-list { list-style: none; padding: 0; margin: 0; }
+.student-item {
+	display: grid;
+	grid-template-columns: 56px 1fr auto;
+	gap: 12px;
+	align-items: center;
+	padding: 12px 16px;
+	border-radius: 10px;
+	margin-bottom: 10px;
+	box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+	background: linear-gradient(180deg, #ffffff, #fbfbfd);
+	transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.student-item:nth-child(even) { background: linear-gradient(180deg, #fff6fb, #fffafc); }
+.student-left { display:flex; align-items:center; }
+.student-avatar {
+	width: 48px;
+	height: 48px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	color: white;
+	font-weight: 700;
+	font-size: 0.9rem;
+	box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+.student-item:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+.student-info { display:flex; flex-direction: column; }
+.student-name { font-weight: 700; line-height: 1.05; color: #0f172a; }
+.student-email { font-size: 0.9rem; color: #6b7280; }
+.student-actions { text-align: right; }
+.student-id { color: #9ca3af; }
+
+/* Colors suitable for dark mode */
+@media (prefers-color-scheme: dark) {
+	.student-item { background: linear-gradient(180deg, #1e293b, #111827); box-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+	.student-item:nth-child(even) { background: linear-gradient(180deg, #172033, #0b1220); }
+	.student-name { color: #e6eef8; }
+	.student-email { color: #94a3b8; }
+	.student-id { color: #6b7280; }
+}
